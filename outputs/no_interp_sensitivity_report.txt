@@ -1,0 +1,51 @@
+==================================================================================
+DATA LOSS -- interpolated (committed) vs no-interpolation
+==================================================================================
+  corpus non-null station-days : interp 25885  no-interp 25577  lost 308 (1.20%)
+  eligible targets             : interp 12  no-interp 12  (dropped: none)
+  retained test windows K=30   : interp 4112  no-interp 4084  lost 28
+  retained test windows K=90   : interp 3416  no-interp 3401  lost 15
+
+==================================================================================
+OVERALL (all-days)
+==================================================================================
+--- K=30 ---
+  all     interp    : n=12 pers= 12.393 transfer= 11.708 gain=  +5.5% dPair= +0.657 wins=12/12 p=0.0005
+  all     no-interp : n=12 pers= 12.405 transfer= 11.708 gain=  +5.6% dPair= +0.657 wins=12/12 p=0.0005
+--- K=90 ---
+  all     interp    : n=12 pers= 12.287 transfer= 11.590 gain=  +5.7% dPair= +0.792 wins=12/12 p=0.0005
+  all     no-interp : n=12 pers= 12.347 transfer= 11.618 gain=  +5.9% dPair= +0.769 wins=12/12 p=0.0005
+
+==================================================================================
+EXTREME DECOMPOSITION
+==================================================================================
+--- K=30 ---
+  all     interp    : n=12 pers= 12.393 transfer= 11.708 gain=  +5.5% dPair= +0.657 wins=12/12 p=0.0005
+  all     no-interp : n=12 pers= 12.405 transfer= 11.708 gain=  +5.6% dPair= +0.657 wins=12/12 p=0.0005
+  normal  interp    : n=12 pers= 11.821 transfer= 10.589 gain= +10.4% dPair= +1.319 wins=12/12 p=0.0005
+  normal  no-interp : n=12 pers= 11.821 transfer= 10.589 gain= +10.4% dPair= +1.306 wins=12/12 p=0.0005
+  ext     interp    : n=9  pers= 26.854 transfer= 32.422 gain= -20.7% dPair= -5.895 wins=0/9 p=0.0039
+  ext     no-interp : n=9  pers= 26.854 transfer= 32.422 gain= -20.7% dPair= -5.895 wins=0/9 p=0.0039
+  extrel  interp    : n=12 pers= 19.155 transfer= 22.211 gain= -16.0% dPair= -2.132 wins=1/12 p=0.0010
+  extrel  no-interp : n=12 pers= 19.307 transfer= 22.211 gain= -15.0% dPair= -2.132 wins=1/12 p=0.0010
+  onset   interp    : n=7  pers= 33.740 transfer= 36.488 gain=  -8.1% dPair= -5.484 wins=0/7 p=0.0156
+  onset   no-interp : n=7  pers= 33.740 transfer= 36.488 gain=  -8.1% dPair= -5.484 wins=0/7 p=0.0156
+--- K=90 ---
+  all     interp    : n=12 pers= 12.287 transfer= 11.590 gain=  +5.7% dPair= +0.792 wins=12/12 p=0.0005
+  all     no-interp : n=12 pers= 12.347 transfer= 11.618 gain=  +5.9% dPair= +0.769 wins=12/12 p=0.0005
+  normal  interp    : n=12 pers= 11.863 transfer= 10.402 gain= +12.3% dPair= +1.398 wins=12/12 p=0.0005
+  normal  no-interp : n=12 pers= 11.863 transfer= 10.460 gain= +11.8% dPair= +1.384 wins=12/12 p=0.0005
+  ext     interp    : n=8  pers= 28.920 transfer= 34.804 gain= -20.3% dPair= -5.884 wins=0/8 p=0.0078
+  ext     no-interp : n=8  pers= 28.920 transfer= 34.804 gain= -20.3% dPair= -5.884 wins=0/8 p=0.0078
+  extrel  interp    : n=11 pers= 20.014 transfer= 21.356 gain=  -6.7% dPair= -1.916 wins=1/11 p=0.0020
+  extrel  no-interp : n=11 pers= 20.360 transfer= 21.356 gain=  -4.9% dPair= -1.916 wins=1/11 p=0.0020
+  onset   interp    : n=6  pers= 38.166 transfer= 40.582 gain=  -6.3% dPair= -3.541 wins=0/6 p=0.0312
+  onset   no-interp : n=6  pers= 38.166 transfer= 40.582 gain=  -6.3% dPair= -3.541 wins=0/6 p=0.0312
+
+==================================================================================
+VERDICT
+==================================================================================
+K=30: transfer beats persistence overall 12/12 (p=0.0005); loses on the tail (abs -20.7%, extrel -15.0%) -> conclusions HOLD
+K=90: transfer beats persistence overall 12/12 (p=0.0005); loses on the tail (abs -20.3%, extrel -4.9%) -> conclusions HOLD
+
+saved -> /Users/skohail/Desktop/ZU_teaching/Research/Yousef Datas Oct. 2024/startover_Jul/aq-transfer-learning-abudhabi_R1/outputs/no_interp_sensitivity.csv

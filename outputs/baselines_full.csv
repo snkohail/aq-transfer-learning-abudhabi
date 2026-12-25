@@ -1,0 +1,5 @@
+K,baseline,description,n_targets,median_rmse,persistence_median,pooled_transfer_median,wins_vs_persistence,winrate_vs_persistence,p_value_wilcoxon,pct_worse_than_persistence
+30,local_mean,adaptation-window mean,11,20.1886,12.4895,11.8429,0,0.0,0.000977,61.6
+30,local_ridge_unreg,full 18-feature local ridge (alpha=1.0),11,130.644,12.4895,11.8429,0,0.0,0.000977,946.0
+90,local_mean,adaptation-window mean,12,18.7445,12.2866,11.5899,0,0.0,0.000488,52.6
+90,local_ridge_unreg,full 18-feature local ridge (alpha=1.0),12,36.7871,12.2866,11.5899,0,0.0,0.000488,199.4

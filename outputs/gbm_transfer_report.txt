@@ -1,0 +1,15 @@
+================================================================================
+GBM POOLED TRANSFER vs RIDGE  (HistGBR {'max_iter': 200, 'learning_rate': 0.05, 'random_state': 42})
+================================================================================
+
+--- K=30  (n=12 targets) ---
+  RMSE median : gbm 12.118  ridge 11.708  persistence 12.393
+  MAE  median : gbm 9.169  ridge 8.987  persistence 9.273
+  ridge beats gbm 12/12  (gbm gain -3.5%, Wilcoxon p=0.0005);  gbm beats persistence 11/12
+
+--- K=90  (n=12 targets) ---
+  RMSE median : gbm 12.089  ridge 11.590  persistence 12.287
+  MAE  median : gbm 9.056  ridge 9.029  persistence 9.112
+  ridge beats gbm 11/12  (gbm gain -4.3%, Wilcoxon p=0.0015);  gbm beats persistence 11/12
+
+saved -> /Users/skohail/Desktop/ZU_teaching/Research/Yousef Datas Oct. 2024/startover_Jul/aq-transfer-learning-abudhabi_R1/outputs/gbm_transfer.csv

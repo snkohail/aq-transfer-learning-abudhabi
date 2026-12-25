@@ -81,6 +81,25 @@ scripts used that call. Corpus-wide it fabricated **306 values across 102 over-l
 Implemented in `aq.data._interpolate_short_gaps`; enforced by six tests in
 `tests/test_invariants.py`. Correcting it moved the record count from 26,191 to 25,885.
 
+**Issue-day rule (revision, December 2026).** The filling above is two-sided: the value
+after a gap is used. Applied to the whole series before windowing, that let a forecast
+window use a value from after its issue day (5 evaluation windows and 1 source training
+window in the submitted results, plus 5 windows scored against a filled target; counted by
+`aq/audit.py`). `FILL_RULE = "issue_day"` in `aq/config.py` (the default;
+`AQ_FILL_RULE=submitted` restores the old behaviour) now does the following:
+
+1. source records are truncated at the target's cutoff `D0 - 1` **before** any filling
+   (`aq.data.station_series(..., upto=cutoff)`), so a gap spanning the cutoff stays missing;
+2. a window issued on day `d` is kept only if the raw values on `d` and `d + 1` are
+   observed (`aq.features._observed_issue_and_target`); every fill inside its 14-day
+   input is then bracketed by observations dated on or before `d`;
+3. filled values are never prediction targets, and the same mask applies to source
+   training windows, the source validation split and target evaluation windows;
+4. neighbour-station inputs use raw (unfilled) values.
+
+The loader keeps both series: `pm25` (filled) and `pm25_raw`. `aq/audit.py` counts
+violations of the five checks in `tests/test_no_leakage.py`; the fixed pipeline has zero.
+
 ---
 
 ## 2. Station sets

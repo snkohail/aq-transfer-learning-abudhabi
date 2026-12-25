@@ -1,0 +1,7 @@
+K,slice,method,statistic,D_definition,n_stations,point_estimate,ci95_lo,ci95_hi,ci90_lo,ci90_hi,excludes_zero_95,one_sided_support,effect_side,n_resamples,n_valid_resamples,notes
+90,all,date_block_14d,median_station_D,RMSE_transfer_minus_RMSE_persistence,12,-0.7918,-1.4129,-0.3,-1.3139,-0.3751,True,0.9975,better,2000,2000,
+90,normal,date_block_14d,median_station_D,RMSE_transfer_minus_RMSE_persistence,12,-1.3982,-2.292,-0.7711,-2.0972,-0.8588,True,1.0,better,2000,2000,
+90,ext,date_block_14d,median_station_D,RMSE_transfer_minus_RMSE_persistence,8,5.884,-0.3578,12.5704,0.6521,11.8636,False,0.965,worse,2000,1998,absolute >=75 ug/m3; sparse extreme days -> lumpy interval
+90,ext,episode_block,median_station_D,RMSE_transfer_minus_RMSE_persistence,8,5.884,-0.326,12.4037,0.6151,11.6614,False,0.968,worse,2000,1999,21 extreme episodes; episodes resampled as the unit
+90,ext,date_block_14d_mean,mean_station_D,RMSE_transfer_minus_RMSE_persistence,8,5.2333,0.3688,11.35,1.0205,10.6256,True,0.9815,worse,2000,1998,mean-across-stations robustness
+90,ext,episode_block_mean,mean_station_D,RMSE_transfer_minus_RMSE_persistence,8,5.2333,0.174,10.9227,0.8773,9.9707,True,0.9815,worse,2000,1999,mean-across-stations robustness

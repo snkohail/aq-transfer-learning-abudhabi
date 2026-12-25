@@ -10,6 +10,12 @@ protocol in Section 3 and reproduced by `tests/`. For the full methodology see
 > them recurring. This is a negative-results / evaluation study: pooled transfer beats
 > persistence on ordinary days but fails on the extreme-pollution days that matter.
 
+> **Revision note (December 2026).** The figures quoted in this document are those of
+> the submitted version, computed with the two-sided gap fill of SPEC.md §1.3. The
+> tables in `outputs/` and the headline table in README.md come from the revised
+> pipeline, which fills gaps under the issue-day rule (`FILL_RULE = "issue_day"`, also
+> described in SPEC.md §1.3); `tests/test_regression.py` pins the revised values.
+
 ---
 
 ## 1. Goal

@@ -1,0 +1,58 @@
+
+==============================================================================
+BASELINES — target-only local models vs persistence, transfer, LSTM
+==============================================================================
+  skip station_20 K=30: 0 adaptation sequences (local model undefined)
+
+--- K=30  (n=11 targets with a usable adaptation window) ---
+method               median RMSE   role
+local_ridge_unreg         130.64   FINDING (alpha=1 collapses)
+local_ridgecv              53.93   FINDING (CV on ~16 pts)
+local_mean                 20.19   sensitivity
+local_ridge_hi             19.30   sensitivity
+local_lag1                 16.88   PRIMARY local
+persistence                12.49   untrained baseline
+lstm_repr                  12.19   LSTM (repr h64_d0.2)
+pooled_transfer            11.84   transfer
+
+comparison            n   baseline     model   gain%    dPair    wins         p
+-------------------------------------------------------------------------------
+transfer vs pers     11     12.490    11.843    5.2%   +0.670   11/11    0.0010
+local vs pers        11     12.490    16.883  -35.2%   -3.122    1/11    0.0029
+transfer vs local    11     16.883    11.843   29.9%   +4.037   11/11    0.0010
+
+--- K=90  (n=12 targets with a usable adaptation window) ---
+method               median RMSE   role
+local_ridge_unreg          36.79   FINDING (alpha=1 collapses)
+local_ridgecv              22.55   FINDING (CV on ~16 pts)
+local_mean                 18.74   sensitivity
+local_ridge_hi             18.09   sensitivity
+local_lag1                 12.68   PRIMARY local
+persistence                12.29   untrained baseline
+lstm_repr                  12.11   LSTM (repr h64_d0.2)
+pooled_transfer            11.59   transfer
+
+comparison            n   baseline     model   gain%    dPair    wins         p
+-------------------------------------------------------------------------------
+transfer vs pers     12     12.287    11.590    5.7%   +0.792   12/12    0.0005
+local vs pers        12     12.287    12.683   -3.2%   +0.405    9/12    0.4238
+transfer vs local    12     12.683    11.590    8.6%   +0.337   10/12    0.0122
+
+saved -> /var/folders/qv/zyxkmhp53bg0y2t5nmdzrmr40000gn/T/aq_baselines_mndhoh4d/baselines.csv
+====================================================================================
+LOCAL BASELINES -- median RMSE and paired win-rate vs persistence
+====================================================================================
+
+--- K=30  (n=11 targets; station_20 dropped (0 adaptation sequences)) ---
+  persistence     median RMSE   12.490
+  pooled_transfer median RMSE   11.843
+  local_mean           median RMSE   20.189   beats persistence 0/11 (p=0.0010)   [adaptation-window mean]
+  local_ridge_unreg    median RMSE  130.644   beats persistence 0/11 (p=0.0010)   [full 18-feature local ridge (alpha=1.0)]
+
+--- K=90  (n=12 targets) ---
+  persistence     median RMSE   12.287
+  pooled_transfer median RMSE   11.590
+  local_mean           median RMSE   18.745   beats persistence 0/12 (p=0.0005)   [adaptation-window mean]
+  local_ridge_unreg    median RMSE   36.787   beats persistence 0/12 (p=0.0005)   [full 18-feature local ridge (alpha=1.0)]
+
+saved -> /Users/skohail/Desktop/ZU_teaching/Research/Yousef Datas Oct. 2024/startover_Jul/aq-transfer-learning-abudhabi_R1/outputs/baselines_full.csv, /Users/skohail/Desktop/ZU_teaching/Research/Yousef Datas Oct. 2024/startover_Jul/aq-transfer-learning-abudhabi_R1/outputs/baselines_full_detail.csv

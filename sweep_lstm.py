@@ -46,9 +46,9 @@ from scipy.stats import spearmanr
 from sklearn.preprocessing import StandardScaler
 
 from aq import config as cfg
-from aq.data import load_daily, station_metadata
+from aq.data import load_daily, station_metadata, station_series
 from aq.evaluate import Prediction, align, build_common_index, rmse, score
-from aq.features import build_sequences
+from aq.features import build_sequences, pool_designs
 from aq.models import LSTMBackbone, RidgeBackbone
 from aq.splits import select_targets, source_frames, train_end_for
 from aq.stats import compare, summarise
@@ -80,18 +80,18 @@ def pooled_source_sequences(daily, meta, train_end, target_first):
     parts = {s: d for s, d in parts.items() if len(d) > cfg.MIN_SOURCE_ROWS}
     if len(parts) < cfg.MIN_SOURCES:
         return None, None
-    X = np.concatenate([d.X for d in parts.values()])
-    y = np.concatenate([d.y for d in parts.values()])
-    return X, y
+    return pool_designs(parts)  # order fixes the early-stopping block, cfg.LSTM_VAL_SPLIT
 
 
 # ---------------------------------------------------------------------------
 # leak-free config selection: source data only
 # ---------------------------------------------------------------------------
-def select_config(daily, meta):
+def select_config(daily, meta, seed: int = cfg.SEED):
     """Pick one global (hidden, dropout) using a source-only chronological split.
 
     Touches no target. Returns (winner, DataFrame of per-config val RMSE).
+    `seed` is the initialization seed, so the selection can be repeated under
+    each of cfg.SEEDS (revision Task 5).
 
     Protocol constraint (matches splits.source_frames): the selection pool is
     restricted to source data STRICTLY BEFORE the earliest target's first
@@ -105,11 +105,12 @@ def select_config(daily, meta):
     earliest_first = meta[meta.sheet.isin(targets)]["first"].min()
     cutoff = train_end_for(earliest_first)  # day before the earliest deployment
 
+    # source_frames truncates each record at the cutoff BEFORE gap filling
+    # (FILL_RULE "issue_day"), so the selection pool never sees a value filled
+    # from an observation dated after the earliest deployment.
     frames = {
-        s: build_sequences(
-            daily[(daily.sheet == s) & (daily.date <= cutoff)][["date", "pm25"]]
-        )
-        for s in cfg.RICH_SOURCES
+        s: build_sequences(f)
+        for s, f in source_frames(daily, cutoff, earliest_first).items()
     }
     frames = {s: d for s, d in frames.items() if len(d) > cfg.MIN_SOURCE_ROWS}
 
@@ -142,7 +143,7 @@ def select_config(daily, meta):
     log("=" * 78)
     rows = []
     for hidden, dropout in CONFIGS:
-        model = LSTMBackbone(hidden=hidden, dropout=dropout).fit_sources(X_fit_s, y_fit)
+        model = LSTMBackbone(hidden=hidden, dropout=dropout, seed=seed).fit_sources(X_fit_s, y_fit)
         val_rmse = rmse(y_val, model.predict(X_val_s))
         rows.append(dict(hidden=hidden, dropout=dropout,
                          config=f"h{hidden}_d{dropout}", val_rmse=val_rmse))
@@ -166,7 +167,7 @@ def evaluate_grid(daily, meta, started):
     for sheet in targets:
         row = meta[meta.sheet == sheet].iloc[0]
         train_end = train_end_for(row["first"])
-        target = build_sequences(daily[daily.sheet == sheet][["date", "pm25"]])
+        target = build_sequences(station_series(daily, sheet))
         if len(target) == 0:
             continue
         Xsrc, ysrc = pooled_source_sequences(daily, meta, train_end, row["first"])
@@ -237,7 +238,7 @@ def _prep_targets(daily, meta):
     for sheet in select_targets(daily, meta):
         row = meta[meta.sheet == sheet].iloc[0]
         train_end = train_end_for(row["first"])
-        target = build_sequences(daily[daily.sheet == sheet][["date", "pm25"]])
+        target = build_sequences(station_series(daily, sheet))
         if len(target) == 0:
             continue
         Xsrc, ysrc = pooled_source_sequences(daily, meta, train_end, row["first"])

@@ -1,0 +1,24 @@
+====================================================================================
+CALENDAR-BLOCK BOOTSTRAP  K=90  stations=12  calendar N=572 days (2023-04-16 -> 2024-11-07)
+blocks=14d  resamples=2000  seed=42  D = RMSE_transfer - RMSE_persistence
+====================================================================================
+
+all     [date_block_14d    ] D=-0.792  95% CI [-1.413, -0.300]  excludes 0: TRUE  (better)
+          90% CI [-1.314, -0.375]  one-sided support 99.8%  valid 2000/2000
+
+normal  [date_block_14d    ] D=-1.398  95% CI [-2.292, -0.771]  excludes 0: TRUE  (better)
+          90% CI [-2.097, -0.859]  one-sided support 100.0%  valid 2000/2000
+
+ext     [date_block_14d    ] D=+5.884  95% CI [-0.358, +12.570]  excludes 0: FALSE  (worse)
+          90% CI [+0.652, +11.864]  one-sided support 96.5%  valid 1998/2000
+
+ext     [episode_block     ] D=+5.884  95% CI [-0.326, +12.404]  excludes 0: FALSE  (worse)
+          90% CI [+0.615, +11.661]  one-sided support 96.8%  valid 1999/2000
+
+ext     [date_block_14d_mean] D=+5.233  95% CI [+0.369, +11.350]  excludes 0: TRUE  (worse)
+          90% CI [+1.020, +10.626]  one-sided support 98.1%  valid 1998/2000
+
+ext     [episode_block_mean] D=+5.233  95% CI [+0.174, +10.923]  excludes 0: TRUE  (worse)
+          90% CI [+0.877, +9.971]  one-sided support 98.1%  valid 1999/2000
+
+saved -> /Users/skohail/Desktop/ZU_teaching/Research/Yousef Datas Oct. 2024/startover_Jul/aq-transfer-learning-abudhabi_R1/outputs/bootstrap_ci.csv
